@@ -1,0 +1,10 @@
+_ = int(input().strip())
+set_a = set(map(int, input().split()))
+
+_ = int(input().strip())
+set_b = set(map(int, input().split()))
+
+symmetric_diff = sorted(set_a.symmetric_difference(set_b))
+
+for num in symmetric_diff:
+    print(num)
