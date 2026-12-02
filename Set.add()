@@ -1,0 +1,11 @@
+def count_distinct_stamps(n: int) -> int:
+    stamps = set()
+    for _ in range(n):
+        country = input().strip()
+        stamps.add(country)
+    return len(stamps)
+
+
+if __name__ == "__main__":
+    n = int(input().strip())
+    print(count_distinct_stamps(n))
