@@ -1,0 +1,11 @@
+from itertools import combinations_with_replacement
+
+def print_combinations_with_replacement(s: str, k: int) -> None:
+    for comb in combinations_with_replacement(sorted(s), k):
+        print("".join(comb))
+
+if __name__ == "__main__":
+    data = input().split()
+    s = data[0]
+    k = int(data[1])
+    print_combinations_with_replacement(s, k)
