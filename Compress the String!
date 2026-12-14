@@ -1,0 +1,9 @@
+from itertools import groupby
+
+def compress_string(s: str) -> str:
+    parts = [f"({sum(1 for _ in group)}, {int(key)})" for key, group in groupby(s)]
+    return " ".join(parts)
+
+if __name__ == "__main__":
+    s = input().strip()
+    print(compress_string(s))
