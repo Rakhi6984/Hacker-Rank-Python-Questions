@@ -1,0 +1,16 @@
+import re
+
+bad_repeats = re.compile(r"(?:\*|\+|\?|\{\d*,?\d*\})(?:\*|\+|\?|\{\d*,?\d*\})")
+
+t = int(input().strip())
+
+for _ in range(t):
+    pattern = input()
+    if bad_repeats.search(pattern):
+        print(False)
+        continue
+    try:
+        re.compile(pattern)
+        print(True)
+    except re.error:
+        print(False)
