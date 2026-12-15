@@ -1,0 +1,40 @@
+from collections import deque
+import sys
+
+
+def can_stack_cubes(sides: list[int]) -> str:
+  dq = deque(sides)
+  current_top = float("inf")
+
+  while dq:
+    if dq[-1] >= dq[0]:
+      chosen = dq.pop()
+    else:
+      chosen = dq.popleft()
+
+    if chosen > current_top:
+      return "No"
+
+    current_top = chosen
+
+  return "Yes"
+
+
+def solve() -> None:
+  tokens = sys.stdin.read().split()
+  if not tokens:
+    return
+
+  t = int(tokens[0])
+  idx = 1
+
+  for _ in range(t):
+    n = int(tokens[idx])
+    idx += 1
+    sides = [int(x) for x in tokens[idx : idx + n]]
+    idx += n
+    print(can_stack_cubes(sides))
+
+
+if __name__ == "__main__":
+  solve()
