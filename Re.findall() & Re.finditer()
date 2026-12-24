@@ -1,0 +1,11 @@
+import re
+
+s = input().strip()
+consonants = r"QWRTYPSDFGHJKLZXCVBNMqwrtypsdfghjklzxcvbnm"
+pattern = rf"(?<=[{consonants}])[AEIOUaeiou]{{2,}}(?=[{consonants}])"
+
+matches = re.findall(pattern, s)
+if matches:
+    print("\n".join(matches))
+else:
+    print(-1)
