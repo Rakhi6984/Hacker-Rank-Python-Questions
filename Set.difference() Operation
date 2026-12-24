@@ -1,0 +1,7 @@
+n_eng = int(raw_input().strip())
+eng = set(map(int, raw_input().split()))
+
+n_fr = int(raw_input().strip())
+fr = set(map(int, raw_input().split()))
+
+print(len(eng.difference(fr)))
